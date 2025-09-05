@@ -1,0 +1,71 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root{
+  --bg:#071028;
+  --bg2:#0d1a2b;
+  --card:#0f2336;
+  --accent:#22c55e;
+  --muted:#93a3b3;
+  --text:#e6eef9;
+  --danger:#ef4444;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0; font-family: Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background: radial-gradient(800px 400px at 0% 0%, #07172a 0%, var(--bg) 40%, #031020 100%);
+  color:var(--text); -webkit-font-smoothing:antialiased;
+}
+.container{max-width:980px;margin:20px auto;padding:16px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.04); border-radius:12px;padding:16px;margin-bottom:16px}
+.nav-wrap{position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(2,10,20,0.7), rgba(2,8,16,0.5));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brand .logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(180deg,var(--accent),#16a34a);display:flex;align-items:center;justify-content:center;color:#042117;font-weight:800}
+.links{display:flex;gap:12px;align-items:center}
+.link{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+.link:hover{color:var(--text);background:rgba(255,255,255,0.02)}
+.btn{background:linear-gradient(180deg,var(--accent),#16a34a);color:#00230d;padding:10px 14px;border-radius:10px;border:0;font-weight:700}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--text)}
+
+/* hero */
+.h1{font-size:clamp(20px,4.5vw,32px);margin:0 0 8px}
+.lead{color:var(--muted);margin-bottom:12px}
+
+/* grid */
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.tile{padding:14px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+
+.form-row{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+@media(min-width:640px){.form-row.hstack{flex-direction:row}.form-row.hstack> *{flex:1}}
+
+input[type="file"], input[type="text"], select, textarea{
+  background:transparent;border:1px solid rgba(255,255,255,0.06); color:var(--text); padding:10px;border-radius:8px;
+}
+
+/* camera box */
+.camera-box{width:100%;max-width:420px;height:340px;background:#041021;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+
+/* small */
+.kv{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+.muted{color:var(--muted)}
+
+/* admin table */
+.table{width:100%;border-collapse:collapse}
+.table th, .table td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left}
+.status-pass{color:var(--accent);font-weight:700}
+.status-fail{color:var(--danger);font-weight:700}
+
+/* responsive helper */
+.center{display:flex;align-items:center;justify-content:center}
+.small{font-size:13px;color:var(--muted)}
